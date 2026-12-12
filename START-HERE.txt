@@ -1,0 +1,7 @@
+RINI MOL REGI — PORTFOLIO WEBSITE
+
+1. Open index.html in your browser to preview.
+2. Keep the assets folder beside index.html. Do not rename the artwork files.
+3. Upload the entire Rini-Portfolio-Website folder to GitHub or Netlify.
+
+The portfolio references the artwork files by their existing names in assets/.

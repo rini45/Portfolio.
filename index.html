@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rini Mol Regi, Graphic & Communication Designer based in Bengaluru. Posters, advertising, typography, illustration and digital art.">
+<title>Rini Mol Regi | Graphic & Communication Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1608;--cream:#fff8f1;--sand:#f8ebde;--mut:#7a5a48;--amber:#f08a3e;--amber2:#ffb877;--rust:#b4541a;--text:#fdf1e6;--muted:#d7b8a0;--line:rgba(42,22,8,.12);--ease:cubic-bezier(.2,.8,.2,1);--disp:"Bricolage Grotesque",Arial,sans-serif;--sans:"Manrope",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+section{padding:100px 0;scroll-margin-top:60px}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.05;letter-spacing:-.03em}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* Shared elements */
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--sans);padding:7px 14px;border-radius:10px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 2s infinite}
+.tag.g{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:6px 20px 6px 6px;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:700;font-size:14px;border:0;cursor:pointer;transition:transform .35s var(--ease),background .25s,box-shadow .35s var(--ease)}
+.btn i{width:36px;height:36px;border-radius:50%;background:var(--amber);color:#2a1407;display:grid;place-items:center;font-style:normal;transition:transform .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(60,20,5,.3)}
+.btn:hover i{transform:rotate(45deg)}
+.btn.light{background:var(--cream);color:var(--ink)}
+.btn.light i{background:var(--ink);color:var(--cream)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn.ghost i{background:rgba(255,255,255,.14);color:#fff}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.head{max-width:760px;margin-bottom:50px}
+.head h2{font-size:clamp(2.2rem,5vw,3.8rem);margin-top:18px}
+.head p{color:var(--mut);margin:16px 0 0;max-width:520px}
+
+/* Nav */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:99px;background:rgba(74,29,5,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);color:#fff;width:max-content;max-width:calc(100% - 24px);transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(74,29,5,.92);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.brand{font:700 15px var(--disp);margin-right:14px}
+.links a{padding:9px 14px;border-radius:99px;font-size:13px;color:rgba(255,255,255,.7);transition:background .25s,color .25s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.12)}
+nav .btn{padding:4px 16px 4px 4px;font-size:13px;margin-left:8px;background:var(--cream);color:var(--ink)}
+nav .btn i{width:30px;height:30px;background:var(--ink);color:var(--cream)}
+.menu{display:none;background:rgba(255,255,255,.12);border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:16px;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;min-height:100svh;display:flex;align-items:center;padding:140px 0 70px;background:radial-gradient(60% 70% at 78% 45%,rgba(255,180,100,.55),transparent 70%),linear-gradient(160deg,#4a1d05 0%,#8a3a0f 45%,#c4611c 85%,#e88a3e 100%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,40%),rgba(255,220,170,.18),transparent 65%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;position:relative}
+.hero h1{font-size:clamp(3rem,7.4vw,6.4rem);line-height:.92;font-weight:800;letter-spacing:-.05em;margin:24px 0 20px;animation:up 1s var(--ease) both}
+.hero .sub{font:500 clamp(1.05rem,1.8vw,1.35rem)/1.35 var(--disp);margin-bottom:14px;animation:up 1s .15s var(--ease) both}
+.hero .lead{color:rgba(255,255,255,.78);max-width:400px;margin:0 0 30px;font-size:15px;animation:up 1s .25s var(--ease) both}
+.hero .lead b{color:#fff;font-weight:600}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;animation:up 1s .35s var(--ease) both}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:56px}
+.pills span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:10px 14px;font-size:12px;color:rgba(255,255,255,.8);animation:up .8s var(--ease) both,float 6s ease-in-out infinite;transition:transform .3s,background .3s}
+.pills span:nth-child(2){animation-delay:.5s,1s}
+.pills span:nth-child(3){animation-delay:.6s,2s}
+.pills span:hover{transform:translateY(-4px);background:rgba(255,255,255,.2)}
+.pills b{display:block;color:#fff;font-size:13px}
+.art{position:relative;aspect-ratio:1/1.02}
+.art figure{position:absolute;margin:0;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);animation:rise 1s var(--ease) both;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.art figure:hover{transform:scale(1.05) translateY(-10px)!important;z-index:6;box-shadow:0 40px 80px rgba(40,12,0,.55)}
+.art img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.art figure:hover img{transform:scale(1.08)}
+.a1{left:24%;top:2%;width:50%;z-index:3;transform:rotate(3deg);animation-delay:.1s}
+.a2{left:0;top:20%;width:34%;z-index:2;transform:rotate(-8deg);animation-delay:.25s}
+.a3{right:0;top:8%;width:33%;z-index:2;transform:rotate(8deg);animation-delay:.4s}
+.a4{right:6%;top:50%;width:30%;z-index:2;transform:rotate(-4deg);animation-delay:.5s}
+.glass{position:absolute;right:0;bottom:2%;z-index:5;width:min(300px,64%);padding:14px;border-radius:16px;background:rgba(42,20,7,.5);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:rise 1s .6s var(--ease) both;transition:transform .4s var(--ease)}
+.glass:hover{transform:translateY(-4px)}
+.glass small{display:block;font-size:12px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font-size:11px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);transition:background .2s,color .2s}
+.chips a:hover{background:var(--cream);color:var(--ink)}
+
+/* Marquee */
+.marq{border-bottom:1px solid var(--line);padding:24px 0;overflow:hidden}
+.marq div{display:flex;width:max-content;animation:slide 30s linear infinite}
+.marq span{font:700 clamp(18px,2.4vw,26px) var(--disp);color:#b9a08a;white-space:nowrap;margin-right:60px}
+.marq span:after{content:"✦";color:var(--amber);font-size:.7em;margin-left:60px}
+
+/* About */
+.fan{display:flex;justify-content:center;align-items:center;height:250px;margin-bottom:30px}
+.fan img{width:130px;height:166px;object-fit:cover;border-radius:16px;border:3px solid var(--cream);box-shadow:0 14px 34px rgba(60,20,30,.25);margin:0 -10px;transition:transform .5s var(--ease)}
+.fan img:hover{transform:translateY(-10px) rotate(0)!important;z-index:9}
+.about{text-align:center;max-width:620px;margin:0 auto}
+.about h2{font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.12;margin:16px 0}
+.about h2 em{font-style:normal;color:var(--rust)}
+.about p{color:var(--mut);font-size:15px;margin:0 0 14px}
+.about .btn{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;text-align:center}
+.stat{padding:6px 10px;border-left:1px solid var(--line);transition:transform .4s var(--ease)}
+.stat:first-child{border:0}
+.stat:hover{transform:translateY(-5px)}
+.stat b{display:block;font:700 clamp(2rem,4vw,2.9rem)/1.1 var(--disp)}
+.stat span{font-size:13px;color:var(--mut)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:60px;border-top:1px solid var(--line)}
+.fact{padding:16px 0;border-bottom:1px solid var(--line);font-size:14px;transition:padding .35s var(--ease)}
+.fact:hover{padding-left:10px}
+.fact span{display:block;color:var(--mut);font-size:12px}
+.fact b{font-weight:600}
+.fact a{text-decoration:underline}
+
+/* Expertise */
+#expertise{background:var(--sand)}
+.xr{display:grid;grid-template-columns:1.1fr 1.2fr 230px;gap:30px;align-items:center;padding:24px 8px;border-bottom:1px solid var(--line);transition:background .35s,padding .35s;cursor:pointer}
+.xr:hover{background:rgba(180,84,26,.07);padding-left:20px}
+.xr h3{font-size:clamp(1.6rem,3vw,2.4rem)}
+.xr p{margin:0;color:var(--mut);font-size:14px}
+.strip{display:flex;justify-content:flex-end}
+.strip img{width:68px;height:84px;object-fit:cover;border-radius:12px;border:3px solid var(--sand);margin-left:-14px;transition:transform .35s var(--ease)}
+.xr:hover .strip img{transform:translateY(-8px) rotate(-3deg)}
+.xr:hover .strip img:nth-child(2){transform:translateY(-8px) rotate(2deg)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px;font-size:14px;color:var(--mut)}
+.tools b{display:block;color:var(--ink);font:700 18px var(--disp);margin-bottom:6px}
+
+/* Experience */
+#xp{border-left:1px solid var(--line);margin-left:6px}
+.row{display:grid;grid-template-columns:180px 1fr 1.2fr;gap:30px;position:relative;padding:0 0 46px 40px;transition:transform .4s var(--ease)}
+.row:last-child{padding-bottom:0}
+.row:hover{transform:translateX(6px)}
+.row:before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--cream);border:2px solid var(--rust);transition:background .3s}
+.row:hover:before{background:var(--rust)}
+.row .when{color:var(--rust);font-weight:700;font-size:14px}
+.row h3{font-size:24px}
+.row h3+span{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.row p{margin:0;color:var(--mut);font-size:14px}
+
+/* Work */
+#work{background:#2a1407;color:var(--text)}
+#work .head p{color:var(--muted)}
+#work .tag{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:56px}
+.filter{border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--muted);padding:9px 16px;border-radius:99px;font:600 13px var(--sans);cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s}
+.filter:hover{transform:translateY(-2px);color:#fff;border-color:var(--amber)}
+.filter.active{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+#gal.swap{animation:fadeIn .5s var(--ease)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}}
+.chap{margin-bottom:100px}
+.ch{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:26px;flex-wrap:wrap}
+.ch h3,.feature h3{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.ch p{margin:0;color:var(--muted);font-size:14px;max-width:360px}
+.rows{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.rows:after{content:"";flex-grow:999}
+.tile{--h:340px;margin:0;position:relative;overflow:hidden;border-radius:16px;cursor:pointer;aspect-ratio:var(--ar);flex:var(--ar) 1 calc(var(--ar)*var(--h));min-width:0;background:#3a1d0c;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.tile:hover,.tile:focus-visible{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.55)}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.05)}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:16px;background:linear-gradient(to top,rgba(10,6,12,.92),rgba(10,6,12,.3));opacity:0;transition:opacity .4s;color:#fff}
+.tile:hover .ov,.tile:focus-visible .ov{opacity:1}
+.ov small{color:var(--amber2);font-size:12px;font-weight:600}
+.ov strong{font:700 17px/1.2 var(--disp)}
+.feature{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:end}
+.feature .tile{width:100%}
+.feature p{color:var(--muted);font-size:14px;margin:14px 0 26px}
+
+/* Contact */
+#contact{padding:90px 0 20px}
+.cta{position:relative;overflow:hidden;color:#fff;border-radius:32px;padding:clamp(60px,9vw,110px) clamp(24px,6vw,80px);background:radial-gradient(55% 80% at 85% 90%,rgba(255,180,100,.5),transparent 70%),linear-gradient(160deg,#4a1d05 0%,#8a3a0f 50%,#e88a3e 100%)}
+.cta h2{font-size:clamp(2.6rem,7vw,5.6rem);max-width:900px;letter-spacing:-.045em;margin:18px 0 20px}
+.cta p{color:rgba(255,255,255,.8);margin:0 0 34px;max-width:440px}
+.row2{display:flex;gap:12px;flex-wrap:wrap}
+footer{padding:40px 0;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--rust)}
+
+/* Lightbox */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,8,2,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:70px 80px 24px;color:var(--text)}
+.modal.open{display:flex;animation:fadeIn .25s}
+#mi{max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.cap{margin-top:16px;color:var(--muted);font-size:14px;text-align:center}
+.cap b{color:var(--text);font:700 18px var(--disp);margin-right:10px}
+.cap em{font-style:normal;color:var(--amber2);margin-right:10px}
+.mb{position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:#3a1d0c;color:var(--text);font-size:20px;cursor:pointer;transition:background .2s,color .2s}
+.mb:hover{background:var(--amber);color:#2a1407}
+#close{top:18px;right:18px}
+#prev{left:18px;top:50%;margin-top:-23px}
+#next{right:18px;top:50%;margin-top:-23px}
+
+/* Animations */
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;translate:0 60px}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Responsive */
+@media(max-width:900px){
+  .links{display:none}
+  .links.show{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:#4a1d05;border-radius:22px;padding:10px}
+  .menu{display:block}
+  .hero{min-height:0;padding:120px 0 60px}
+  .hero .wrap{grid-template-columns:1fr;gap:50px}
+  .art{max-width:560px;width:100%;margin:auto}
+  .tools{grid-template-columns:1fr}
+  .xr{grid-template-columns:1fr;gap:12px}
+  .strip{justify-content:flex-start}
+  .row{grid-template-columns:1fr;gap:8px;padding-left:28px}
+  .facts{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr;row-gap:24px}
+  .stat:nth-child(3){border-left:0}
+  .feature{grid-template-columns:1fr;gap:24px}
+  section{padding:80px 0}
+  .modal{padding:64px 12px 16px}
+  #prev,#next{top:auto;bottom:70px;margin:0}
+  #prev{left:12px}#next{right:12px}
+}
+@media(max-width:600px){
+  .fan img{width:90px;height:115px}
+  .facts{grid-template-columns:1fr}
+  .glass{width:78%}
+  nav .btn{display:none}
+  .brand{margin-right:8px}
+  .cta{border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top">Rini Mol Regi</a>
+  <div class="links" id="links"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#work">Work</a></div>
+  <a class="btn" href="#contact"><i>↗</i>Hire me</a>
+  <button class="menu" id="menu" aria-label="Menu">☰</button>
+</nav>
+
+<main id="top">
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag g">Open for new projects</span>
+      <h1>Rini<br>Mol Regi</h1>
+      <div class="sub">Graphic & communication designer based in Bengaluru</div>
+      <p class="lead">Hi, I'm Rini. <b>I turn ideas into posters, brand identities and social creatives</b> that are clear, bold and easy to remember.</p>
+      <div class="cta-row">
+        <a class="btn light" href="#work"><i>↓</i>Explore my work</a>
+        <a class="btn ghost" href="#contact"><i>↗</i>Contact me</a>
+      </div>
+      <div class="pills">
+        <span><b>Posters & print</b>Church, event and campaign</span>
+        <span><b>Brand & social</b>Ads and creatives</span>
+        <span><b>Illustration</b>Vector, digital and matte</span>
+      </div>
+    </div>
+    <div class="art" id="art"></div>
+  </div>
+</header>
+
+<div class="marq" aria-label="Places I've worked"><div id="marq"></div></div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="fan rv" id="fan"></div>
+    <div class="about rv">
+      <span class="tag">About me</span>
+      <h2>Creative Visual Communication graduate who builds <em>brands, campaigns and stories</em> people actually notice.</h2>
+      <p>I've created visual content for logistics, education and travel organisations. My focus is design that communicates an idea clearly and strengthens a brand's presence.</p>
+      <p>With over two years of hands-on experience across branding, social media design and church creatives, I believe in storytelling through design, and I aim for visuals that inspire and leave an impact.</p>
+      <a class="btn" href="#work"><i>↓</i>See my work</a>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b data-n="2" data-s="+">0</b><span>Years of experience</span></div>
+      <div class="stat"><b data-n="6">0</b><span>Teams worked with</span></div>
+      <div class="stat"><b data-n="13">0</b><span>Work categories</span></div>
+      <div class="stat"><b data-n="5">0</b><span>Languages spoken</span></div>
+    </div>
+    <div class="facts rv">
+      <div class="fact"><span>Role</span><b>Graphic + Communication Designer</b></div>
+      <div class="fact"><span>Based in</span><b>Bengaluru, India</b></div>
+      <div class="fact"><span>Education</span><b>Bachelor of Visual Communication, St. Joseph’s University, Bangalore (2023 – 2026)</b></div>
+      <div class="fact"><span>Languages</span><b>English, Malayalam, Tamil, Kannada, Hindi</b></div>
+      <div class="fact"><span>Tools</span><b>Photoshop, Illustrator, InDesign, After Effects, Premiere Pro, Audition, Figma</b></div>
+      <div class="fact"><span>Contact</span><b><a href="mailto:riniregi14@gmail.com">riniregi14@gmail.com</a><br><a href="tel:+919535219418">+91 95352 19418</a> · <a href="https://behance.net/rinimolregi" target="_blank" rel="noopener">Behance ↗</a></b></div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="wrap">
+    <div class="head rv"><span class="tag">Expertise</span><h2>What I can design for you</h2><p>A mix of design thinking, visual craft and digital production. Tap a discipline to see the work.</p></div>
+    <div id="xl"></div>
+    <div class="tools rv">
+      <div><b>Also</b>Communication design · UI/UX · Digital marketing creatives · Visual storytelling · Photography · Videography · Video editing · Content creation for social platforms</div>
+      <div><b>Software</b>Photoshop · Illustrator · InDesign · After Effects · Premiere Pro · Audition · Figma</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="head rv"><span class="tag">Experience</span><h2>Where I've worked</h2><p>Logistics, education, travel, wellness and freelance design.</p></div>
+    <div id="xp"></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head rv"><span class="tag g">Selected work</span><h2>Selected work</h2><p>Posters, advertising, typography and illustration. Choose a category, then open any piece to view the full design.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter work by category"></div>
+    <div id="gal"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta rv">
+      <span class="tag g">Contact</span>
+      <h2>Let's make something people remember</h2>
+      <p>Have a campaign, brand or poster in mind? Send me a message and let's talk.</p>
+      <div class="row2">
+        <a class="btn light" href="mailto:riniregi14@gmail.com"><i>↗</i>riniregi14@gmail.com</a>
+        <a class="btn ghost" href="tel:+919535219418"><i>☎</i>+91 95352 19418</a>
+        <a class="btn ghost" href="https://behance.net/rinimolregi" target="_blank" rel="noopener"><i>↗</i>Behance</a>
+      </div>
+    </div>
+    <footer><span>© 2026 Rini Mol Regi</span><a href="#top">Back to top ↑</a></footer>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Artwork preview">
+  <button class="mb" id="close" aria-label="Close">×</button>
+  <button class="mb" id="prev" aria-label="Previous">‹</button>
+  <img id="mi" alt="">
+  <div class="cap"><b id="mt"></b><em id="mc"></em><span id="mn"></span></div>
+  <button class="mb" id="next" aria-label="Next">›</button>
+</div>
+
+<script>
+const W=[["w018","Techno-Pulse","Posters",573,819],["w019","Air Jordan 4 · Red Velvet","Posters",550,822],["w020","Unending Love","Posters",708,990],["w021","Illustrated Malayalam Poster","Posters",627,896],["w022","A Cryptic Trace","Posters",644,960],["w012","21 Days of Fasting & Prayer","Church Posters",589,844],["w013","26th Church Anniversary","Church Posters",1007,1500],["w014","Good News Festival","Church Posters",684,960],["w015","Revive Us for Revival · 22nd Anniversary","Church Posters",992,1368],["w016","Power From Above","Church Posters",648,941],["w017","You Are Invited · Sunday Service","Church Posters",540,960],["w023","Revive Us for Revival · 21st Anniversary","Church Posters",684,960],["w91","Ephphatha · T-shirt Mockup","Typography and Mockups",1500,860],["w92","Ephphatha · Hoodie Mockup","Typography and Mockups",1500,823],["w93","Jireh, You Are Enough · Hoodie Mockup","Typography and Mockups",1500,831],["w024","40 On-the-Go Snacks","Advertisements",689,689],["w025","Brain Fuel on the Go","Advertisements",729,729],["w026","Clean Energy, No Crash","Advertisements",729,729],["w027","Fried vs Healthy Master Snacks","Advertisements",729,729],["w028","1 Kit, Zero Cravings","Advertisements",545,547],["w029","Savoury & Satisfying","Advertisements",729,729],["w036","Air Jordan 4 · Shop Banner","Advertisements",918,528],["w037","Teen Tigada, Cravings Bigada!","Advertisements",960,480],["w038","Binge-watch With Snacks That Won’t Binge on You","Advertisements",1120,560],["w039","Monsoon + Netflix = Mandatory Munching","Advertisements",1120,501],["w042","Your Fav Snacks Want You Back","Advertisements",1117,625],["w040","Snack Regret Is Real","Advertisements",1176,612],["w043","Friday Calories Don’t Count","Advertisements",1244,680],["w041","Snack Right, Feel Right","Advertisements",1310,680],["w045","Party Snacks? Done the Healthy Way","Advertisements",1363,720],["w044","Netflix Dropped a New Drama, We Dropped a New Crunch","Advertisements",1388,720],["w047","Start Your Monday With Strength","Advertisements",1327,720],["w046","Treat Yourself Guilt Free","Advertisements",960,480],["w049","Movie Marathons Got Tastier","Advertisements",648,1152],["w048","Baked Goodness","Advertisements",648,1152],["w050","Muharram Mubarak","Advertisements",648,1152],["w051","Love Letter From the Sky","Advertisements",620,805],["w052","Gone in a Grab!","Advertisements",878,1097],["w053","Spin Your Way to a Healthier Bite!","Advertisements",878,1097],["w054","Heaven at Your Doorstep","Advertisements",832,1080],["w055","When Staying Healthy Gets Masaledaar!","Advertisements",520,649],["w056","Did You Know?","Advertisements",918,1148],["w057","Digital Art · 01","Digital Art",918,648],["w058","Digital Art · 02","Digital Art",1489,986],["w059","Semi-realistic Painting","Semi-realistic Painting",917,646],["w060","Matte Painting · 01","Matte Painting",914,646],["w061","Matte Painting · 02","Matte Painting",965,960],["w062","Vector Art · 01","Vector Art",720,960],["w063","Vector Art · 02","Vector Art",595,842],["w064","Vector Art · 03","Vector Art",630,892],["w065","Digital Painting · 01","Digital Painting",659,884],["w066","Digital Painting · 02","Digital Painting",674,900],["w067","Little Glow","Storybook Illustration",726,1015],["w068","Pattern Art","Pattern Art",1500,1061],["w069","Isometric Illustration","Isometric Illustration",1500,844],["c01","SBRAM Awards 2026 · Decathlon Logistics","Campaign Posters",765,1081],["c02","Study Abroad Social Creative · Acura Education","Campaign Posters",867,1081]];
+const CH={"Posters":"Poster and advertising concepts across technology, fashion, film and music.","Church Posters":"Event, conference and anniversary posters for Zion Miracle Harvest Church and Heavenly Armies.","Typography and Mockups":"Custom lettering designs shown on T-shirt and hoodie mockups.","Advertisements":"Social media creatives, ad banners and festive posts, mostly for Healthy Master snacks.","Digital Art":"Illustrated night landscapes.","Semi-realistic Painting":"A semi-realistic night street scene.","Matte Painting":"Matte compositions built from photo manipulation.","Vector Art":"Vector portrait and landscape illustrations.","Digital Painting":"Digitally painted character portraits.","Storybook Illustration":"Cover illustration for the storybook “Little Glow”.","Pattern Art":"A pattern-based bird illustration.","Isometric Illustration":"An isometric building illustration, built on a grid.","Campaign Posters":"Communication poster for Decathlon Logistics’ SBRAM Awards 2026 and a study-abroad social creative for Acura Education."};
+const X=[["2 months","Communication Designer Intern","Decathlon Logistics","Designed the SBRAM Awards 2026 campaign poster and supported internal and external communication with clear, brand-consistent design."],["1 year","Graphic Designer","Acura Education","Designed digital and print marketing creatives for educational campaigns, institutional promotions and study-abroad communication."],["2025 – 2026","Graphic Designer & Social Media Executive","Maruti Tours & Travels","Managed social media content and visual communication, promotional posters, digital creatives and travel itinerary content."],["2025 · 6 months","Graphic Design Intern","Healthy Master Pvt. Ltd.","Completed a six-month internship, gaining experience in a corporate design environment."],["2024 · 6 months","Social Media Handler","Bethesda Home for Aged Trust","Handled social media communication and supported digital content and visual communication needs."],["2022 – 2023","Intern & Freelance Designer","Warpdrive Tech · Self-employed","Gained exposure to professional design workflows and created branding, social media and promotional designs for client projects."]];
+const XP=[["Graphic design","Posters, event graphics and print design for churches, brands and campaigns.","Posters",["w014","w018","w016"]],["Branding","Brand identity and consistent visual communication across campaigns.","Advertisements",["w026","w027","w054"]],["Social media design","Content, festive posts and campaign creatives built for social platforms.","Advertisements",["w024","w049","w050"]],["Advertising","Ad banners and promotional creatives with bold type and clear offers.","Advertisements",["w038","w039","w043"]],["Typography","Custom lettering and type-led layouts, shown on apparel mockups.","Typography and Mockups",["w91","w92","w93"]],["Illustration","Vector, isometric, pattern and storybook illustration.","Storybook Illustration",["w067","w068","w069"]],["Digital art","Digital painting, matte painting and semi-realistic scenes.","Digital Art",["w057","w066","w061"]]];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>s.replace(/"/g,"&quot;"),byF=Object.fromEntries(W.map(w=>[w[0],w]));
+
+// Hero collage and chips
+const HA=[["a1","w019"],["a2","w014"],["a3","w067"],["a4","w024"]];
+const CHIPS=[["Posters","Posters"],["Church Posters","Church posters"],["Advertisements","Ads"],["Typography and Mockups","Typography"],["Digital Art","Digital art"],["Vector Art","Illustration"]];
+$$("#art").innerHTML=HA.map(([c,f])=>{const w=byF[f];return `<figure class="${c}" style="aspect-ratio:${w[3]}/${w[4]}"><img src="assets/${f}.webp" alt="${esc(w[1])}"></figure>`}).join("")+`<div class="glass"><small>What would you like to see?</small><div class="chips">${CHIPS.map(([c,l])=>`<a href="#work" data-c="${c}">${l}</a>`).join("")}</div></div>`;
+$("#art").querySelectorAll("[data-c]").forEach(a=>a.onclick=()=>setCat(a.dataset.c,true));
+
+// About fan of cards
+const AF=["w054","w062","w013","w024","w063"];
+$("#fan").innerHTML=AF.map((f,i)=>{const k=i-2;return `<img src="assets/${f}.webp" alt="" loading="lazy" style="transform:translateY(${Math.abs(k)*12}px) rotate(${k*8}deg)">`}).join("");
+
+// Marquee, experience, expertise
+const names=X.map(x=>x[2].split(" · ")[0]),mq=[...names,...names].map(n=>`<span>${n}</span>`).join("");
+$("#marq").innerHTML=mq+mq;
+$("#xp").innerHTML=X.map(([w,r,c,d])=>`<article class="row rv"><div class="when">${w}</div><div><h3>${r}</h3><span>${c}</span></div><p>${d}</p></article>`).join("");
+$$("#xl").innerHTML=XP.map(([t,d,c,fs])=>`<a class="xr rv" href="#work" data-c="${c}"><h3>${t}</h3><p>${d}</p><div class="strip">${fs.map(f=>`<img src="assets/${f}.webp" alt="" loading="lazy">`).join("")}</div></a>`).join("");
+document.querySelectorAll(".xr").forEach(a=>a.onclick=()=>setCat(a.dataset.c,true));
+
+// Gallery, filters and reveal observer
+let act="All",view=[];
+function tile(w){
+  view.push(w);
+  const i=view.length-1, ar=(w[3]/w[4]).toFixed(4);
+  return `<figure class="tile" style="--ar:${ar}" tabindex="0" role="button" data-i="${i}" aria-label="View ${esc(w[1])}"><img src="assets/${w[0]}.webp" width="${w[3]}" height="${w[4]}" alt="${esc(w[1])}" loading="lazy" decoding="async"><figcaption class="ov"><small>${w[2]}</small><strong>${w[1]}</strong></figcaption></figure>`;
+}
+function filters(){
+  $("#filters").innerHTML=["All",...Object.keys(CH)].map(c=>`<button class="filter${c===act?" active":""}" aria-pressed="${c===act}" data-c="${c}">${c}</button>`).join("");
+  $("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>setCat(b.dataset.c,true));
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
+}),{threshold:.08});
+function gal(){
+  view=[];
+  const cats=act==="All"?Object.keys(CH):[act];
+  let h="";
+  cats.forEach(c=>{
+    const ws=W.filter(w=>w[2]===c);
+    if(!ws.length)return;
+    if(ws.length===1){
+      const index=view.length, t=tile(ws[0]);
+      h+=`<div class="chap rv"><div class="feature">${t}<div><h3>${c}</h3><p>${CH[c]}</p><button class="btn ghost" data-open="${index}"><i>↗</i>View full design</button></div></div></div>`;
+    }else{
+      h+=`<div class="chap rv"><div class="ch"><h3>${c}</h3><p>${CH[c]} <span style="color:var(--amber2)">${ws.length} works</span></p></div><div class="rows">${ws.map(w=>tile(w)).join("")}</div></div>`;
+    }
+  });
+  const g=$("#gal");
+  g.innerHTML=h;
+  g.classList.remove("swap");void g.offsetWidth;g.classList.add("swap");
+  g.querySelectorAll(".rv:not(.in)").forEach(e=>io.observe(e));
+}
+function setCat(c,scroll){
+  act=c;filters();gal();
+  if(scroll){
+    const f=$("#filters");
+    window.scrollTo({top:f.getBoundingClientRect().top+scrollY-90,behavior:"smooth"});
+  }
+}
+
+// Gallery clicks and keyboard support
+$("#gal").addEventListener("click",e=>{
+  const t=e.target.closest("[data-i],[data-open]");
+  if(t)openLb(+(t.dataset.open??t.dataset.i));
+});
+$("#gal").addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-i]")){e.preventDefault();openLb(+e.target.dataset.i);}
+});
+
+// Artwork lightbox
+let cur=0,last=null;
+const modal=$("#modal"),mi=$("#mi");
+function show(){
+  const w=view[cur];
+  if(!w)return;
+  mi.src=`assets/${w[0]}.webp`;mi.alt=w[1];
+  $("#mt").textContent=w[1];
+  $("#mc").textContent=w[2];
+  $("#mn").textContent=`${cur+1} / ${view.length}`;
+  const multi=view.length>1;
+  $("#prev").style.display=$("#next").style.display=multi?"":"none";
+}
+function openLb(i){
+  if(!view.length)return;
+  last=document.activeElement;cur=i;
+  modal.classList.add("open");document.body.style.overflow="hidden";
+  show();$("#close").focus();
+}
+function shut(){
+  modal.classList.remove("open");document.body.style.overflow="";
+  if(last)last.focus();
+}
+function step(d){cur=(cur+d+view.length)%view.length;show();}
+$("#close").onclick=shut;
+$("#prev").onclick=()=>step(-1);
+$("#next").onclick=()=>step(1);
+modal.onclick=e=>{if(e.target===modal)shut();};
+document.addEventListener("keydown",e=>{
+  if(!modal.classList.contains("open"))return;
+  if(e.key==="Escape")shut();
+  if(e.key==="ArrowLeft")step(-1);
+  if(e.key==="ArrowRight")step(1);
+});
+
+// Animated counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  co.unobserve(e.target);
+  const t=+e.target.dataset.n,s=performance.now();
+  (function f(n){
+    const k=Math.min((n-s)/1200,1);
+    e.target.textContent=Math.round(t*(1-Math.pow(1-k,3)))+(k===1?(e.target.dataset.s||""):"");
+    if(k<1)requestAnimationFrame(f);
+  })(s);
+}));
+document.querySelectorAll("[data-n]").forEach(e=>co.observe(e));
+
+// Hero cursor glow, navigation shadow and mobile menu
+const hero=$(".hero");
+hero.addEventListener("pointermove",e=>{
+  const r=hero.getBoundingClientRect();
+  hero.style.setProperty("--mx",(e.clientX-r.left)+"px");
+  hero.style.setProperty("--my",(e.clientY-r.top)+"px");
+});
+const navEl=$("nav");
+addEventListener("scroll",()=>navEl.classList.toggle("scrolled",scrollY>40),{passive:true});
+$("#menu").onclick=()=>$("#links").classList.toggle("show");
+
+// Initial render
+filters();
+gal();
+document.querySelectorAll(".rv:not(.in)").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
